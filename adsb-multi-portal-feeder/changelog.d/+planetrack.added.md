@@ -1,1 +1,1 @@
-Added PlaneTrack feeding: new options `SERVICE_ENABLE_PLANETRACK` (disabled by default), `PLANETRACK_UUID`, `PLANETRACK_STATION_NAME` and `PLANETRACK_MLAT`. See the README for setup.
+Added PlaneTrack feeding: new options `SERVICE_ENABLE_PLANETRACK` (disabled by default), `PLANETRACK_UUID`, `PLANETRACK_STATION_NAME` and `PLANETRACK_MLAT`. No account or key is needed; a generated station UUID is kept across restarts. See the README for setup.
