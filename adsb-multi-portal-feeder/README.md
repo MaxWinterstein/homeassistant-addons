@@ -100,6 +100,24 @@ To feed [The OpenSky Network](https://opensky-network.org/):
 
 Location is taken from `HTML_SITE_LAT` / `HTML_SITE_LON` / `HTML_SITE_ALT`. To link your receiver page from the web UI, set `HTML_RECEIVER_STATS_PAGE_OPENSKY_NETWORK`.
 
+### PlaneTrack
+
+To feed [PlaneTrack](https://planetrack.ai/), an independent flight tracker (a commercial service with a free tier). No account or key is needed:
+
+1. In the add-on configuration set `SERVICE_ENABLE_PLANETRACK: true`.
+2. Start the add-on. The log prints a link for this station:
+   `[planetrack-conf] Check and claim this station: https://planetrack.ai/myip?uuid=8398f51e-a61d-11ec-b909-0242ac120002`
+3. Open the link to see whether your data arrives. Claiming the station there is optional; a claimed station gets PlaneTrack Premium free while it feeds.
+
+| Option                      | Default   | Description                                                                                                                               |
+| --------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `SERVICE_ENABLE_PLANETRACK` | `false`   | Enable the PlaneTrack feeder                                                                                                              |
+| `PLANETRACK_UUID`           | empty     | Station UUID. If empty, one is generated on the first start and kept in the add-on data, so it stays the same across restarts and updates |
+| `PLANETRACK_STATION_NAME`   | see below | Station name for MLAT                                                                                                                     |
+| `PLANETRACK_MLAT`           | `true`    | Set to `false` to feed without MLAT                                                                                                       |
+
+MLAT uses `MLAT_EXACT_LAT` / `MLAT_EXACT_LON` / `MLAT_ALTITUDE_MSL_METERS`, like the other MLAT feeds. If they are not set, only PlaneTrack MLAT stays off (with a warning in the log) and the feed itself keeps running. `PLANETRACK_STATION_NAME` falls back to `ADSBFI_STATION_NAME`, then `ADSBEXCHANGE_STATION_NAME`, then `planetrack-` plus the first 8 characters of the UUID.
+
 ### Latitude / Longitude
 
 You can

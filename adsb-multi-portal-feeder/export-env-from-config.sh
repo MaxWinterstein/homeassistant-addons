@@ -75,3 +75,18 @@ do
     # shellcheck disable=SC2163
     export "$line"
 done < <(jq -r "$jq_filter" /data/options.json)
+
+# PlaneTrack: with PLANETRACK_UUID empty the image generates a station UUID inside the
+# container, where it is lost every time Home Assistant re-creates the container (each
+# add-on start). Keep a generated UUID in /data instead, so the station stays the same.
+# Only the conf-planetrack oneshot needs it: it writes the UUID file that the feed and
+# MLAT services read. No other script that sources this file touches /data/planetrack-uuid.
+if [[ "$0" == */conf-planetrack/script ]] && [ "${SERVICE_ENABLE_PLANETRACK:-false}" != "false" ] && [ -z "${PLANETRACK_UUID:-}" ]; then
+    planetrack_uuid_file=/data/planetrack-uuid
+    planetrack_uuid_re='^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$'
+    if ! [[ "$(head -n 1 "$planetrack_uuid_file" 2>/dev/null)" =~ $planetrack_uuid_re ]]; then
+        cat /proc/sys/kernel/random/uuid >"$planetrack_uuid_file"
+    fi
+    PLANETRACK_UUID="$(head -n 1 "$planetrack_uuid_file" 2>/dev/null)"
+    export PLANETRACK_UUID
+fi
