@@ -66,17 +66,17 @@ ENV BATS_LIB_PATH=/usr/local/lib/bats
 #   gh      GitHub CLI for PRs, CI runs and releases
 #
 # renovate: datasource=github-releases depName=go-task/task
-ARG TASK_VERSION=v3.54.0
+ARG TASK_VERSION=v3.55.0
 # renovate: datasource=github-releases depName=mikefarah/yq
-ARG YQ_VERSION=v4.54.1
+ARG YQ_VERSION=v4.55.1
 # renovate: datasource=github-releases depName=astral-sh/uv
-ARG UV_VERSION=0.13.6
+ARG UV_VERSION=0.14.0
 # renovate: datasource=github-releases depName=moby/moby
 ARG DOCKER_VERSION=29.8.0
 # renovate: datasource=github-releases depName=docker/buildx
-ARG BUILDX_VERSION=v0.38.1
+ARG BUILDX_VERSION=v0.39.1
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=v2.103.3
+ARG GH_VERSION=v2.108.0
 
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
